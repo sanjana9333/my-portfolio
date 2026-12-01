@@ -104,6 +104,10 @@ nav ul a.active{color:var(--accent)}
 .btn-primary:hover{box-shadow:0 10px 32px rgba(92,58,33,.38)}
 .btn-ghost{background:#FDFBF7;color:var(--text)}
 .btn-ghost:hover{background:var(--bg-soft);border-color:var(--border-strong);box-shadow:0 6px 20px rgba(139,94,60,.12)}
+.btn-pick{display:inline-block;margin-top:4px;font-size:.78rem;font-weight:600;padding:7px 18px;border-radius:999px;cursor:pointer;border:1.5px solid var(--accent);background:var(--bg-soft);color:var(--accent);transition:background .2s,box-shadow .2s}
+.btn-pick:hover{background:rgba(139,94,60,.1);box-shadow:0 4px 14px rgba(92,58,33,.18)}
+.btn-resume{background:var(--bg-soft);color:var(--accent);border:1.5px solid var(--accent)}
+.btn-resume:hover{background:rgba(139,94,60,.1);box-shadow:0 6px 20px rgba(92,58,33,.18)}
 .hero-meta{display:grid;gap:16px}
 .meta-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;display:flex;gap:15px;align-items:center;transition:border-color .25s,transform .25s,box-shadow .3s}
 .meta-card:hover{border-color:var(--border-strong);transform:translateY(-3px);box-shadow:0 12px 28px -8px rgba(92,58,33,.14)}
@@ -238,10 +242,12 @@ nav ul a.active{color:var(--accent)}
     <div class="hero-text">
       <div class="avatar-block">
         <div class="avatar-ring">
-          <img class="avatar profile-pic" src="profile.jpg" alt="Sanjana Salmane"
+          <img id="profile-img" class="avatar profile-pic" src="profile.jpg" alt="Sanjana Salmane"
                onerror="this.style.display='none';document.getElementById('avatar-fallback').style.display='grid';" />
           <div id="avatar-fallback" class="avatar avatar-fallback" aria-hidden="true">S</div>
         </div>
+        <label for="photo-pick" class="btn-pick" title="Click to set your profile photo">📷 Set Photo</label>
+        <input type="file" id="photo-pick" accept="image/jpeg,image/jpg,image/png,image/webp" hidden />
       </div>
       <div class="hero-copy">
         <span class="eyebrow">Hello, I'm</span>
@@ -252,6 +258,7 @@ nav ul a.active{color:var(--accent)}
         <a class="btn btn-primary" href="#projects">View My Work →</a>
         <a class="btn btn-ghost" href="https://github.com/sanjana9333" target="_blank" rel="noopener">🐙 GitHub</a>
         <a class="btn btn-ghost" href="mailto:shanthmurthys33@gmail.com">✉ Email</a>
+        <a class="btn btn-resume" href="resume.pdf" download="Sanjana_Salmane_Resume.pdf">⬇ Download Resume</a>
       </div>
       </div>
     </div>
@@ -401,6 +408,51 @@ nav ul a.active{color:var(--accent)}
 <button id="toTop" aria-label="Back to top" title="Back to top">↑</button>
 
 <script>
+// Profile photo picker
+(function(){
+  const KEY = 'sanjanaPhoto';
+  const img = document.getElementById('profile-img');
+  const fallback = document.getElementById('avatar-fallback');
+  const input = document.getElementById('photo-pick');
+
+  function show(src){
+    img.src = src;
+    img.style.display = 'block';
+    fallback.style.display = 'none';
+    // hide the button once photo is set
+    const btn = document.querySelector('.btn-pick');
+    if(btn) btn.style.display = 'none';
+  }
+
+  // restore saved photo on load
+  try{
+    const saved = localStorage.getItem(KEY);
+    if(saved) show(saved);
+  }catch(e){}
+
+  input.addEventListener('change', function(){
+    const file = this.files && this.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e){
+      // crop to square via canvas
+      const raw = new Image();
+      raw.onload = function(){
+        const side = Math.min(raw.width, raw.height);
+        const sx = (raw.width-side)/2, sy = (raw.height-side)/2;
+        const c = document.createElement('canvas');
+        c.width = c.height = 400;
+        c.getContext('2d').drawImage(raw, sx, sy, side, side, 0, 0, 400, 400);
+        const data = c.toDataURL('image/jpeg', 0.9);
+        try{ localStorage.setItem(KEY, data); }catch(err){}
+        show(data);
+      };
+      raw.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+})();
+
 // Mobile nav
 const toggle = document.getElementById('nav-toggle');
 const links = document.getElementById('nav-links');
