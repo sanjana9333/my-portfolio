@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sanjana Salmane | Portfolio</title>
+<meta name="description" content="Portfolio of Sanjana Salmane, a B.E. CSE student at PESITM Shivamogga and aspiring Software & AI Developer." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FAF7F2;
+  --bg-soft:#F1E9DC;
+  --card:#FDFBF7;
+  --card-solid:#FDFBF7;
+  --card-hover:#F6EFE4;
+  --border:#E2D5C3;
+  --border-strong:rgba(139,94,60,.4);
+  --text:#2B1E16;
+  --muted:#6E5A4F;
+  --accent:#8B5E3C;
+  --accent-2:#5C3A21;
+  --accent-3:#A9744F;
+  --accent-4:#C89F6B;
+  --accent-grad:linear-gradient(135deg,#8B5E3C,#5C3A21);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;position:relative}
+
+/* ===== Animated background ===== */
+.bg-decor{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+  radial-gradient(1000px 520px at 85% -10%,rgba(139,94,60,.06),transparent 60%),
+  radial-gradient(900px 520px at 0% 110%,rgba(200,159,107,.07),transparent 60%),
+  var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.14;will-change:transform}
+.blob-1{width:540px;height:540px;background:radial-gradient(circle,#C89F6B,transparent 65%);top:-140px;left:-120px;animation:float1 24s ease-in-out infinite alternate}
+.blob-2{width:640px;height:640px;background:radial-gradient(circle,#A9744F,transparent 65%);top:30%;right:-220px;animation:float2 28s ease-in-out infinite alternate}
+.blob-3{width:480px;height:480px;background:radial-gradient(circle,#8B5E3C,transparent 65%);bottom:-160px;left:28%;animation:float3 32s ease-in-out infinite alternate}
+.blob-4{width:380px;height:380px;background:radial-gradient(circle,#F1E9DC,transparent 65%);top:12%;left:55%;animation:float1 36s ease-in-out infinite alternate-reverse;opacity:.2}
+@keyframes float1{to{transform:translate(80px,60px) scale(1.06)}}
+@keyframes float2{to{transform:translate(-100px,-70px) scale(1.08)}}
+@keyframes float3{to{transform:translate(70px,-90px) scale(.96)}}
+.grid-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(139,94,60,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(139,94,60,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%)}
+::selection{background:rgba(139,94,60,.25);color:#2B1E16}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.25;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.container{width:min(1120px,92%);margin-inline:auto}
+section{padding:110px 0}
+.section-title{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:10px;letter-spacing:-.02em;
+  background:linear-gradient(120deg,#5C3A21 10%,#8B5E3C 50%,#A9744F);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.section-sub{color:var(--muted);margin-bottom:52px;font-size:1.02rem;max-width:620px}
+.eyebrow{display:inline-block;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.grid{display:grid;gap:26px}
+
+/* section tint bands */
+#projects{background:linear-gradient(180deg,transparent,rgba(139,94,60,.03) 50%,transparent)}
+#skills{background:linear-gradient(180deg,transparent,rgba(169,116,79,.035) 50%,transparent)}
+#education{background:linear-gradient(180deg,transparent,rgba(92,58,33,.03) 50%,transparent)}
+#contact{background:linear-gradient(180deg,transparent,rgba(200,159,107,.04) 50%,transparent)}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);background:rgba(250,247,242,.82);border-bottom:1px solid var(--border)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.01em;color:var(--text)}
+.logo span{background:linear-gradient(120deg,#8B5E3C,#5C3A21);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+nav ul{display:flex;gap:32px;list-style:none}
+nav ul a{color:var(--muted);font-size:.92rem;font-weight:500;padding:6px 2px;position:relative;transition:color .25s}
+nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--accent-grad);border-radius:2px;transition:right .3s ease}
+nav ul a:hover,nav ul a.active{color:var(--text)}
+nav ul a:hover::after,nav ul a.active::after{right:0}
+nav ul a.active{color:var(--accent)}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);font-size:1.3rem;border-radius:10px;width:42px;height:42px;cursor:pointer}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:130px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(760px 420px at 22% 8%,rgba(139,94,60,.08),transparent 62%),
+  radial-gradient(820px 460px at 85% 35%,rgba(200,159,107,.09),transparent 62%);animation:heroGlow 9s ease-in-out infinite alternate}
+@keyframes heroGlow{from{opacity:.75;transform:scale(1)}to{opacity:1;transform:scale(1.05)}}
+.hero-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:52px;align-items:center}
+.hero-text{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}
+.hero-copy{flex:1;min-width:260px}
+.avatar-block{display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.avatar-ring{width:168px;height:168px;border-radius:50%;padding:0;flex-shrink:0}
+.avatar{width:168px;height:168px;border-radius:50%;object-fit:cover;object-position:center top;display:block;background:var(--bg-soft);border:4px solid #8B5E3C;box-sizing:border-box;box-shadow:0 10px 28px rgba(92,58,33,.22),0 2px 8px rgba(92,58,33,.12)}
+.avatar-fallback{place-items:center;font-family:'Space Grotesk',sans-serif;font-size:3.4rem;font-weight:700;
+  background:radial-gradient(circle at 30% 25%,#F6EFE4,#F1E9DC);color:#8B5E3C;border:4px solid #A67B5B;box-sizing:border-box}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700}
+.hero h1 span{background:linear-gradient(120deg,#8B5E3C 10%,#A9744F 50%,#5C3A21);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.role{font-size:clamp(1rem,2vw,1.2rem);color:var(--accent);font-weight:600;margin:16px 0 20px;letter-spacing:.01em}
+.bio{color:var(--muted);max-width:560px;margin-bottom:32px;font-size:1.02rem}
+.hero-links{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:14px;font-weight:600;font-size:.93rem;border:1px solid var(--border);transition:transform .25s ease,box-shadow .3s ease,background .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,#8B5E3C,#5C3A21);color:#FAF7F2;border:none;box-shadow:0 4px 18px rgba(92,58,33,.22)}
+.btn-primary:hover{box-shadow:0 10px 32px rgba(92,58,33,.38)}
+.btn-ghost{background:#FDFBF7;color:var(--text)}
+.btn-ghost:hover{background:var(--bg-soft);border-color:var(--border-strong);box-shadow:0 6px 20px rgba(139,94,60,.12)}
+.hero-meta{display:grid;gap:16px}
+.meta-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;display:flex;gap:15px;align-items:center;transition:border-color .25s,transform .25s,box-shadow .3s}
+.meta-card:hover{border-color:var(--border-strong);transform:translateY(-3px);box-shadow:0 12px 28px -8px rgba(92,58,33,.14)}
+.meta-icon{width:44px;height:44px;border-radius:13px;background:rgba(139,94,60,.1);border:1px solid rgba(139,94,60,.18);display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
+.meta-card small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
+.meta-card div p{font-weight:500;font-size:.95rem;word-break:break-word}
+
+/* projects */
+.projects-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:15px;transition:transform .35s cubic-bezier(.2,.7,.3,1),border-color .3s,box-shadow .35s;position:relative;overflow:hidden}
+.card:nth-child(1){--card-glow:rgba(139,94,60,.14)}
+.card:nth-child(2){--card-glow:rgba(169,116,79,.16)}
+.card:nth-child(3){--card-glow:rgba(200,159,107,.16)}
+.card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#8B5E3C,transparent);opacity:0;transition:opacity .35s}
+.card:hover{transform:translateY(-8px);border-color:var(--border-strong);box-shadow:0 22px 48px -12px var(--card-glow,rgba(92,58,33,.15)),0 8px 24px rgba(0,0,0,.06)}
+.card:hover::after{opacity:1}
+.card-num{font-family:'Space Grotesk',sans-serif;font-size:.78rem;color:var(--accent);font-weight:600;letter-spacing:.14em}
+.card h3{font-size:1.22rem;margin-top:-6px;color:var(--text)}
+.card p{color:var(--muted);font-size:.94rem;flex-grow:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:.72rem;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(139,94,60,.08);color:var(--accent);border:1px solid rgba(139,94,60,.2)}
+.tag-teal{background:rgba(139,94,60,.1);color:#8B5E3C;border-color:rgba(139,94,60,.28)}
+.tag-pink{background:rgba(169,116,79,.1);color:#A9744F;border-color:rgba(169,116,79,.28)}
+.tag-gold{background:rgba(200,159,107,.1);color:#966431;border-color:rgba(200,159,107,.28)}
+.card-links{display:flex;gap:16px}
+.card-links a{color:var(--accent);font-size:.85rem;font-weight:600;transition:text-decoration .2s}
+.card-links a:hover{text-decoration:underline;color:#5C3A21}
+
+/* skills */
+.skills-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:border-color .25s,transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.skill-card::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--skill-tint,#8B5E3C);opacity:.7;border-radius:3px 0 0 3px}
+.skill-card.s-tint-1{--skill-tint:#8B5E3C}
+.skill-card.s-tint-2{--skill-tint:#A9744F}
+.skill-card.s-tint-3{--skill-tint:#5C3A21}
+.skill-card.s-tint-4{--skill-tint:#C89F6B}
+.skill-card:hover{border-color:var(--skill-tint,#8B5E3C);transform:translateY(-5px);box-shadow:0 16px 36px -14px rgba(92,58,33,.3)}
+.skill-card h3{font-size:1rem;color:var(--skill-tint,#8B5E3C);margin-bottom:16px;display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg-soft);border:1px solid var(--border);padding:7px 15px;border-radius:11px;font-size:.86rem;font-weight:500;color:var(--text);transition:color .2s,border-color .2s,box-shadow .25s}
+.chip:hover{color:var(--skill-tint,#8B5E3C);border-color:var(--skill-tint,#8B5E3C);box-shadow:0 4px 14px -4px rgba(92,58,33,.2)}
+
+/* education & activities */
+.edu-grid{grid-template-columns:1.1fr .9fr}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:34px;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#8B5E3C,transparent)}
+.panel h3{font-size:1.12rem;margin-bottom:24px;color:var(--accent);letter-spacing:.01em}
+.timeline{display:grid;gap:22px}
+.timeline-item{border-left:2px solid rgba(139,94,60,.25);padding-left:22px;position:relative;transition:border-color .25s}
+.timeline-item:hover{border-left-color:var(--accent)}
+.timeline-item::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#8B5E3C,#C89F6B);box-shadow:0 2px 8px rgba(92,58,33,.35)}
+.timeline-item h4{font-size:1.02rem}
+.timeline-item .dates{color:var(--accent-3);font-size:.8rem;font-weight:600}
+.timeline-item p{color:var(--muted);font-size:.9rem}
+.badge{display:inline-block;background:rgba(139,94,60,.08);color:var(--accent);border:1px solid rgba(139,94,60,.3);padding:4px 12px;border-radius:999px;font-size:.74rem;font-weight:600;margin-left:8px;letter-spacing:.02em}
+.act-list{display:grid;gap:14px;list-style:none}
+.act-list li{background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:16px 18px;font-size:.93rem;display:flex;gap:12px;align-items:flex-start;transition:border-color .25s,transform .25s,box-shadow .3s}
+.act-list li:hover{border-color:var(--border-strong);transform:translateX(4px);box-shadow:0 8px 20px -8px rgba(92,58,33,.15)}
+.act-list .ico{color:var(--accent-3);font-size:1.15rem}
+.lang-row{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lang-row strong{font-size:.9rem;color:var(--muted);font-weight:600;margin-right:6px}
+
+/* contact */
+.contact-wrap{max-width:640px;margin-inline:auto;text-align:center}
+form{display:grid;gap:16px;margin-top:12px;text-align:left}
+input,textarea{width:100%;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:14px 18px;color:var(--text);font-family:inherit;font-size:.94rem;transition:border-color .25s,box-shadow .25s}
+input::placeholder,textarea::placeholder{color:#9a8578}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,94,60,.12)}
+textarea{min-height:130px;resize:vertical}
+form .btn{justify-content:center;cursor:pointer}
+.direct{margin-top:30px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.form-msg{display:none;background:rgba(139,94,60,.06);border:1px solid rgba(139,94,60,.35);color:var(--accent);padding:12px 16px;border-radius:14px;font-size:.9rem;text-align:center}
+.form-msg.show{display:block}
+
+/* footer */
+footer{border-top:1px solid var(--border);padding:30px 0;text-align:center;color:var(--muted);font-size:.85rem}
+footer .heart{color:var(--accent)}
+
+/* back to top */
+#toTop{position:fixed;bottom:26px;right:26px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#8B5E3C,#5C3A21);color:#FAF7F2;border:none;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:90;box-shadow:0 8px 26px rgba(92,58,33,.35)}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(92,58,33,.5)}
+
+/* typing */
+.role-typed::after{content:"|";color:var(--accent);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+
+/* active nav */
+nav ul a.active{color:var(--accent)}
+
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero{padding-top:100px}
+  .edu-grid{grid-template-columns:1fr}
+  .hero-text{flex-direction:column;align-items:center;text-align:center;gap:22px}
+  .hero-copy{min-width:0}
+  .bio{margin-inline:auto}
+  .hero-links{justify-content:center}
+  .avatar-ring,.avatar{width:136px;height:136px}
+  nav ul{position:fixed;top:68px;right:0;flex-direction:column;background:rgba(250,247,242,.97);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:0 0 18px 18px;padding:20px 28px;gap:18px;transform:translateX(120%);transition:transform .3s;margin-right:4%}
+  nav ul.open{transform:translateX(0)}
+  .nav-toggle{display:grid;place-items:center}
+}
+</style>
+</head>
+<body>
+<div class="bg-decor" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+</div>
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">Sanjana<span>Salmane</span></a>
+      <ul id="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <div class="avatar-block">
+        <div class="avatar-ring">
+          <img class="avatar profile-pic" src="profile.jpg" alt="Sanjana Salmane"
+               onerror="this.style.display='none';document.getElementById('avatar-fallback').style.display='grid';" />
+          <div id="avatar-fallback" class="avatar avatar-fallback" aria-hidden="true">S</div>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <span class="eyebrow">Hello, I'm</span>
+        <h1>Sanjana <span>Salmane</span></h1>
+      <p class="role">B.E. Computer Science &amp; Engineering Student | Aspiring Software &amp; AI Developer</p>
+      <p class="bio">I'm a second-year CSE student at PESITM, Shivamogga, experienced in building projects across campus navigation, sign language recognition, and sensor-based lighting. I love turning ideas into working systems and I'm eager to grow through practical projects and hackathons.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#projects">View My Work →</a>
+        <a class="btn btn-ghost" href="https://github.com/sanjana9333" target="_blank" rel="noopener">🐙 GitHub</a>
+        <a class="btn btn-ghost" href="mailto:shanthmurthys33@gmail.com">✉ Email</a>
+      </div>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-card"><div class="meta-icon">📍</div><div><small>Location</small><p>Raichur / Shivamogga, Karnataka, India</p></div></div>
+      <div class="meta-card"><div class="meta-icon">🎓</div><div><small>Education</small><p>PESITM, Shivamogga (VTU) · Expected 2028</p></div></div>
+      <div class="meta-card"><div class="meta-icon">⭐</div><div><small>CGPA</small><p>8.13</p></div></div>
+      <div class="meta-card"><div class="meta-icon">📞</div><div><small>Phone</small><p>+91 63642 97540</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <span class="eyebrow">Portfolio</span>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">Things I've designed, built, and learned from.</p>
+    <div class="grid projects-grid">
+      <article class="card">
+        <span class="card-num">01</span>
+        <h3>Campus Navigation System</h3>
+        <p>A navigation tool designed to help students find their way around the college campus — locating buildings, departments, and facilities with ease. Built using AI tools to accelerate design and development.</p>
+        <div class="tags"><span class="tag tag-teal">AI Tools</span><span class="tag tag-teal">Navigation</span><span class="tag tag-teal">Campus Tech</span></div>
+        <div class="card-links">
+          <a href="#" title="Coming soon">Live Demo ↗</a>
+          <a href="https://github.com/sanjana9333" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-num">02</span>
+        <h3>Sign Language Recognition System</h3>
+        <p>Recognizes hand gestures in real time and converts them into text or speech, making communication more accessible. Uses MediaPipe for hand-landmark detection, an Scikit-learn classifier for gesture recognition, and pyttsx3 for speech output, with a Streamlit web interface.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Streamlit</span><span class="tag">MediaPipe</span><span class="tag">pyttsx3</span></div>
+        <div class="card-links">
+          <a href="#" title="Coming soon">Live Demo ↗</a>
+          <a href="https://github.com/sanjana9333" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-num">03</span>
+        <h3>Automatic Highway Lights</h3>
+        <p>A sensor-based automatic lighting system for highways that switches lights on or off based on vehicle detection, saving energy. Implemented with IR sensors, logic gates, a breadboard, and resistors.</p>
+        <div class="tags"><span class="tag tag-pink">IR Sensors</span><span class="tag tag-pink">Logic Gates</span><span class="tag tag-pink">Electronics</span><span class="tag tag-gold">Hardware</span></div>
+        <div class="card-links">
+          <a href="#" title="Coming soon">Demo ↗</a>
+          <a href="https://github.com/sanjana9333" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <span class="eyebrow">Toolkit</span>
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-sub">The languages, tools, and concepts I work with.</p>
+    <div class="grid skills-grid">
+      <div class="skill-card s-tint-1">
+        <h3>💻 Programming</h3>
+        <div class="chips"><span class="chip">C</span><span class="chip">Python</span></div>
+      </div>
+      <div class="skill-card s-tint-2">
+        <h3>🌐 Web</h3>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span></div>
+      </div>
+      <div class="skill-card s-tint-3">
+        <h3>🛠 Tools</h3>
+        <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div>
+      </div>
+      <div class="skill-card s-tint-4">
+        <h3>🧠 Core Concepts</h3>
+        <div class="chips"><span class="chip">Data Structures</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <span class="eyebrow">Background</span>
+    <h2 class="section-title">Education, Activities &amp; Languages</h2>
+    <p class="section-sub">Where I've studied and what I've been part of.</p>
+    <div class="grid edu-grid">
+      <div class="panel">
+        <h3>🎓 Education</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h4>B.E. — Computer Science &amp; Engineering <span class="badge">CGPA 8.13</span></h4>
+            <span class="dates">2024 – 2028 (Expected)</span>
+            <p>PES Institute of Technology and Management (PESITM), Shivamogga · VTU</p>
+          </div>
+          <div class="timeline-item">
+            <h4>PUC / 12th <span class="badge">88%</span></h4>
+            <span class="dates">Pre-University</span>
+            <p>Completed pre-university education with strong academic performance.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>SSLC / 10th <span class="badge">82.24%</span></h4>
+            <span class="dates">Secondary School</span>
+            <p>Completed secondary schooling with distinction.</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>🚀 Workshops &amp; Hackathons</h3>
+        <ul class="act-list">
+          <li><span class="ico">🔧</span><span><strong>Git &amp; GitHub Workshop</strong> — hands-on training in version control and collaborative workflows.</span></li>
+          <li><span class="ico">🏛</span><span><strong>College-Level Hackathons</strong> — built and pitched solutions under time constraints.</span></li>
+          <li><span class="ico">🇮🇳</span><span><strong>National-Level Hackathons</strong> — competed alongside teams from across the country.</span></li>
+          <li><span class="ico">💡</span><span><strong>Smart India Hackathon (SIH)</strong> — participated in India's largest national hackathon initiative.</span></li>
+        </ul>
+        <div class="lang-row">
+          <strong>Languages:</strong>
+          <span class="chip">Kannada</span><span class="chip">English</span><span class="chip">Hindi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container contact-wrap">
+    <span class="eyebrow">Get in touch</span>
+    <h2 class="section-title">Contact Me</h2>
+    <p class="section-sub">Have an idea, a project, or an opportunity? I'd love to hear from you.</p>
+    <form id="contact-form">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+      <div class="form-msg" id="form-msg">Thanks! Your message is ready to send — this demo form opens your mail app.</div>
+    </form>
+    <div class="direct">
+      <a class="btn btn-ghost" href="mailto:shanthmurthys33@gmail.com">✉ shanthmurthys33@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/sanjana9333" target="_blank" rel="noopener">🐙 GitHub</a>
+      <a class="btn btn-ghost" href="tel:+916364297540">📞 +91 63642 97540</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> Sanjana Salmane · Built with <span class="heart">♥</span> and curiosity</p>
+  </div>
+</footer>
+<button id="toTop" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+// Mobile nav
+const toggle = document.getElementById('nav-toggle');
+const links = document.getElementById('nav-links');
+toggle.addEventListener('click', () => links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+// Contact form -> opens mail client
+const form = document.getElementById('contact-form');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  const subject = encodeURIComponent('Portfolio contact from ' + name);
+  const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+  window.location.href = 'mailto:shanthmurthys33@gmail.com?subject=' + subject + '&body=' + body;
+  document.getElementById('form-msg').classList.add('show');
+});
+
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Back to top
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  toTop.classList.toggle('show', window.scrollY > 500);
+}, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Typing effect for the role line
+const roleEl = document.querySelector('.role');
+const roleText = roleEl.textContent;
+roleEl.textContent = '';
+roleEl.classList.add('role-typed');
+let ti = 0;
+(function type() {
+  if (ti <= roleText.length) {
+    roleEl.textContent = roleText.slice(0, ti++);
+    setTimeout(type, 28);
+  } else {
+    setTimeout(() => roleEl.classList.remove('role-typed'), 1200);
+  }
+})();
+
+// Active nav highlight
+const sections = ['home','projects','skills','education','contact'];
+const navA = [...document.querySelectorAll('#nav-links a')];
+window.addEventListener('scroll', () => {
+  let current = 'home';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 120) current = id;
+  });
+  navA.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+}, { passive: true });
+
+// Reveal on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.style.opacity = 1; en.target.style.transform = 'translateY(0)'; } });
+}, { threshold: .12 });
+document.querySelectorAll('.card, .skill-card, .panel').forEach(el => {
+  el.style.opacity = 0; el.style.transform = 'translateY(24px)'; el.style.transition = 'opacity .6s ease, transform .6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
